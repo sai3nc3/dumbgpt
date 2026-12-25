@@ -99,7 +99,10 @@
     "best_val_loss": 2.2258878469467165,
     "all_finite": true,
     "train_steps_per_sec": 27.174910502998962,
-    "train_tokens_per_sec": 111308.43342028375
+    "train_tokens_per_sec": 111308.43342028375,
+    "last_finetuned_utc": "2026-12-25T21:23:55Z",
+    "cumulative_finetune_steps": 150,
+    "finetune_sessions": 5
   },
   "tensors": {
     "token_emb.weight": {
