@@ -90,7 +90,14 @@ Optional flags:
 - `./start.sh --train-if-missing` — automatically run `scripts/train.py` if no checkpoint exists yet.
 - `.venv/bin/python server.py --port 8766` — run the server directly.
 
-## HTTP API Reference
+## GitHub Pages Serverless Deployment (`docs/`)
+
+`docs/` contains a 100% client-side `Float32Array` port of `MiniGPT` (with incremental KV-cache and the 9.5K-word post-space SymSpell autocorrector) plus the exported `model_weights.f32.bin` (`3.1 MB`), running directly inside the visitor's browser with zero backend servers:
+
+- **Live Demo (once Pages is enabled on `/docs`)**: `https://sai3nc3.github.io/dumbgpt/`
+- **Re-export after training a new checkpoint**: `.venv/bin/python scripts/export_github_pages.py`
+
+## HTTP API Reference (Local Python Server)
 
 - `GET /` — serves `web/index.html`.
 - `GET /api/health` (or `GET /api/info`) — returns model metadata, parameter count, dictionary word count, device, dataset, and host/port.

@@ -1,6 +1,6 @@
 # Safety & Provenance Verification Report (`custom_NeuralNet`)
 
-- **Generated (UTC)**: `2026-12-25T11:05:19Z`
+- **Generated (UTC)**: `2026-12-25T11:34:55Z`
 - **Overall Status**: `PASS`
 - **Python Executable**: `/Volumes/Extreme SSD/NeuralNet/custom_NeuralNet/.venv/bin/python`
 - **Python Version**: `3.9.6 (default, Nov 10 2026, 20:15:48) `
@@ -48,7 +48,7 @@ All third-party dependencies are installed strictly from binary wheels with
 
 ## 3. Project Source AST Integrity Scan
 
-- **Files Scanned**: `11`
+- **Files Scanned**: `12`
 - **Server Required**: `True`
 - **Forbidden Calls / Parent Repo References**: `0`
 - **Scanned Files**:
@@ -60,6 +60,7 @@ All third-party dependencies are installed strictly from binary wheels with
   - `minigpt/tokenizer.py`
   - `minigpt/trainer.py`
   - `scripts/benchmark.py`
+  - `scripts/export_github_pages.py`
   - `scripts/safety_check.py`
   - `scripts/train.py`
   - `server.py`

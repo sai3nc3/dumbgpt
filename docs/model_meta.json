@@ -1,0 +1,377 @@
+{
+  "format": "dumbgpt-web-f32-v1",
+  "param_count": 812672,
+  "total_floats": 812672,
+  "config": {
+    "vocab_size": 68,
+    "block_size": 128,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_embd": 128,
+    "dropout": 0.05,
+    "bias": false
+  },
+  "tokenizer": {
+    "chars": [
+      "\n",
+      " ",
+      "!",
+      "$",
+      "&",
+      "'",
+      ",",
+      "-",
+      ".",
+      "3",
+      ":",
+      ";",
+      "?",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z",
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i",
+      "j",
+      "k",
+      "l",
+      "m",
+      "n",
+      "o",
+      "p",
+      "q",
+      "r",
+      "s",
+      "t",
+      "u",
+      "v",
+      "w",
+      "x",
+      "y",
+      "z"
+    ],
+    "special_tokens": [
+      "<unk>",
+      "<bos>",
+      "<eos>"
+    ]
+  },
+  "training_metadata": {
+    "dataset": "tinyshakespeare",
+    "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "trained_at_utc": "2026-12-25T10:41:07Z",
+    "device": "mps",
+    "param_count": 812672,
+    "max_steps": 500,
+    "batch_size": 32,
+    "seed": 42,
+    "initial_loss": 4.2424421310424805,
+    "final_loss": 2.2226691246032715,
+    "best_val_loss": 2.2258878469467165,
+    "all_finite": true,
+    "train_steps_per_sec": 27.174910502998962,
+    "train_tokens_per_sec": 111308.43342028375
+  },
+  "tensors": {
+    "token_emb.weight": {
+      "shape": [
+        68,
+        128
+      ],
+      "offset": 0,
+      "length": 8704
+    },
+    "pos_emb.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 8704,
+      "length": 16384
+    },
+    "blocks.0.norm1.weight": {
+      "shape": [
+        128
+      ],
+      "offset": 25088,
+      "length": 128
+    },
+    "blocks.0.attn.q_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 25216,
+      "length": 16384
+    },
+    "blocks.0.attn.k_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 41600,
+      "length": 16384
+    },
+    "blocks.0.attn.v_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 57984,
+      "length": 16384
+    },
+    "blocks.0.attn.out_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 74368,
+      "length": 16384
+    },
+    "blocks.0.norm2.weight": {
+      "shape": [
+        128
+      ],
+      "offset": 90752,
+      "length": 128
+    },
+    "blocks.0.ffn.fc_in.weight": {
+      "shape": [
+        512,
+        128
+      ],
+      "offset": 90880,
+      "length": 65536
+    },
+    "blocks.0.ffn.fc_out.weight": {
+      "shape": [
+        128,
+        512
+      ],
+      "offset": 156416,
+      "length": 65536
+    },
+    "blocks.1.norm1.weight": {
+      "shape": [
+        128
+      ],
+      "offset": 221952,
+      "length": 128
+    },
+    "blocks.1.attn.q_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 222080,
+      "length": 16384
+    },
+    "blocks.1.attn.k_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 238464,
+      "length": 16384
+    },
+    "blocks.1.attn.v_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 254848,
+      "length": 16384
+    },
+    "blocks.1.attn.out_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 271232,
+      "length": 16384
+    },
+    "blocks.1.norm2.weight": {
+      "shape": [
+        128
+      ],
+      "offset": 287616,
+      "length": 128
+    },
+    "blocks.1.ffn.fc_in.weight": {
+      "shape": [
+        512,
+        128
+      ],
+      "offset": 287744,
+      "length": 65536
+    },
+    "blocks.1.ffn.fc_out.weight": {
+      "shape": [
+        128,
+        512
+      ],
+      "offset": 353280,
+      "length": 65536
+    },
+    "blocks.2.norm1.weight": {
+      "shape": [
+        128
+      ],
+      "offset": 418816,
+      "length": 128
+    },
+    "blocks.2.attn.q_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 418944,
+      "length": 16384
+    },
+    "blocks.2.attn.k_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 435328,
+      "length": 16384
+    },
+    "blocks.2.attn.v_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 451712,
+      "length": 16384
+    },
+    "blocks.2.attn.out_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 468096,
+      "length": 16384
+    },
+    "blocks.2.norm2.weight": {
+      "shape": [
+        128
+      ],
+      "offset": 484480,
+      "length": 128
+    },
+    "blocks.2.ffn.fc_in.weight": {
+      "shape": [
+        512,
+        128
+      ],
+      "offset": 484608,
+      "length": 65536
+    },
+    "blocks.2.ffn.fc_out.weight": {
+      "shape": [
+        128,
+        512
+      ],
+      "offset": 550144,
+      "length": 65536
+    },
+    "blocks.3.norm1.weight": {
+      "shape": [
+        128
+      ],
+      "offset": 615680,
+      "length": 128
+    },
+    "blocks.3.attn.q_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 615808,
+      "length": 16384
+    },
+    "blocks.3.attn.k_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 632192,
+      "length": 16384
+    },
+    "blocks.3.attn.v_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 648576,
+      "length": 16384
+    },
+    "blocks.3.attn.out_proj.weight": {
+      "shape": [
+        128,
+        128
+      ],
+      "offset": 664960,
+      "length": 16384
+    },
+    "blocks.3.norm2.weight": {
+      "shape": [
+        128
+      ],
+      "offset": 681344,
+      "length": 128
+    },
+    "blocks.3.ffn.fc_in.weight": {
+      "shape": [
+        512,
+        128
+      ],
+      "offset": 681472,
+      "length": 65536
+    },
+    "blocks.3.ffn.fc_out.weight": {
+      "shape": [
+        128,
+        512
+      ],
+      "offset": 747008,
+      "length": 65536
+    },
+    "norm_f.weight": {
+      "shape": [
+        128
+      ],
+      "offset": 812544,
+      "length": 128
+    }
+  }
+}

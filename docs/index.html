@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-GPT Studio — In-Browser Transformer &amp; Neural Inspector</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">GPT</div>
+        <div>
+          <h1>Mini-GPT Studio</h1>
+          <p class="subtitle">Local Transformer Chat + Live Neuron &amp; Next-Token Inspector</p>
+        </div>
+      </div>
+
+      <div class="status-group" aria-live="polite">
+        <span id="conn-badge" class="pill pill-status">Loading 3.1MB Brain...</span>
+        <span id="endpoint-badge" class="pill">In-Browser (Static)</span>
+        <span id="params-badge" class="pill">~0.81M params</span>
+        <span id="dataset-badge" class="pill">TinyShakespeare</span>
+        <span id="dict-badge" class="pill">Dict: -- words</span>
+        <span id="device-badge" class="pill">device: --</span>
+        <button type="button" id="theme-toggle-btn" class="pill pill-btn" title="Invert Black / White theme">Invert B/W</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left Column: Controls & Prompts -->
+      <aside class="sidebar" aria-label="Generation settings and prompt examples">
+        <section class="panel">
+          <h2>Starter Prompts</h2>
+          <p class="hint">Click to chat, or type below to watch neurons &amp; probabilities react live:</p>
+          <div id="starter-chips" class="chip-list">
+            <button type="button" class="chip" data-prompt="ROMEO:&#10;">ROMEO:\n</button>
+            <button type="button" class="chip" data-prompt="First Citizen:&#10;">First Citizen:\n</button>
+            <button type="button" class="chip" data-prompt="What is love?">What is love?</button>
+            <button type="button" class="chip" data-prompt="To be, or not to ">To be, or not to </button>
+            <button type="button" class="chip" data-prompt="a">a</button>
+            <button type="button" class="chip" data-prompt="Hello 🚀">Hello 🚀</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Sampling Controls</h2>
+
+          <div class="control-row">
+            <div class="control-label">
+              <label for="temperature-slider">Temperature</label>
+              <output id="temperature-value" for="temperature-slider">0.80</output>
+            </div>
+            <input id="temperature-slider" type="range" min="0.2" max="1.5" step="0.05" value="0.8">
+            <p class="control-note">Drag to watch next-token probability bars sharpen or flatten live.</p>
+          </div>
+
+          <div class="control-row">
+            <div class="control-label">
+              <label for="topk-slider">Top-K</label>
+              <output id="topk-value" for="topk-slider">40</output>
+            </div>
+            <input id="topk-slider" type="range" min="5" max="68" step="1" value="40">
+            <p class="control-note">Masks out candidates ranked below the top K logits.</p>
+          </div>
+
+          <div class="control-row">
+            <div class="control-label">
+              <label for="tokens-slider">Max New Tokens</label>
+              <output id="tokens-value" for="tokens-slider">120</output>
+            </div>
+            <input id="tokens-slider" type="range" min="20" max="200" step="5" value="120">
+            <p class="control-note">Characters generated per chat turn.</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Dictionary Autocorrect Layer</h2>
+          <label class="toggle-row" for="autocorrect-toggle">
+            <input id="autocorrect-toggle" type="checkbox" checked>
+            <span><strong>Post-Space Word Autocorrect</strong></span>
+          </label>
+          <p class="control-note">
+            After each generated space (<code>␣</code>), checks the previous word against a lightweight English dictionary, rewrites typos to the closest match, and recalculates next-token probabilities.
+          </p>
+
+          <label class="toggle-row" for="prompt-autocorrect-toggle" style="margin-top:8px;">
+            <input id="prompt-autocorrect-toggle" type="checkbox">
+            <span>Auto-rewrite typed prompt on Space</span>
+          </label>
+        </section>
+
+        <section class="panel info-note">
+          <h2>Architecture</h2>
+          <p>
+            4-layer, 4-head, 128-dim pre-norm causal Transformer (<code>RMSNorm</code> +
+            <code>CausalSelfAttention</code> + 512-unit <code>GELU</code> MLP per block).
+            Every keystroke runs a real forward pass on your local checkpoint.
+          </p>
+        </section>
+      </aside>
+
+      <!-- Center Column: Chat Conversation -->
+      <section class="chat-area" aria-label="Chat conversation">
+        <div id="chat-feed" class="chat-feed" role="log" aria-live="polite"></div>
+
+        <form id="chat-form" class="composer" novalidate>
+          <div class="composer-input-wrap">
+            <label for="message-input" class="sr-only">Message prompt</label>
+            <textarea
+              id="message-input"
+              rows="2"
+              placeholder="Type here to watch neurons &amp; next-token predictions react live (Enter to send)..."
+            ></textarea>
+          </div>
+          <div class="composer-actions">
+            <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
+            <button type="submit" id="send-btn" class="btn btn-primary">Send</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Live Neuron & Next-Token Visualizations -->
+      <aside class="inspector-col" aria-label="Live neural network and next-token visualizations">
+        <section class="panel viz-panel">
+          <div class="panel-head">
+            <h2>Live Neural Net Activations</h2>
+            <span id="inspect-latency" class="mono-tag">-- ms</span>
+          </div>
+          <p class="hint">
+            72 pooled neuron clusters across <code>Embed &rarr; Blocks 1&ndash;4 &rarr; Output</code> reacting live to input tokens. Hover any neuron to inspect.
+          </p>
+          <div class="nn-canvas-box">
+            <canvas id="nn-canvas" width="410" height="236"></canvas>
+          </div>
+          <div id="neuron-readout" class="neuron-readout">
+            Hover a neuron node above to inspect its layer &amp; firing intensity.
+          </div>
+
+          <div class="attn-section">
+            <div class="attn-head-row">
+              <span class="sub-label">Causal Attention Focus (Block 4)</span>
+              <div id="head-selector" class="head-tabs">
+                <button type="button" class="head-tab active" data-head="avg">Avg</button>
+                <button type="button" class="head-tab" data-head="0">H1</button>
+                <button type="button" class="head-tab" data-head="1">H2</button>
+                <button type="button" class="head-tab" data-head="2">H3</button>
+                <button type="button" class="head-tab" data-head="3">H4</button>
+              </div>
+            </div>
+            <div id="attn-strip" class="attn-strip"></div>
+          </div>
+        </section>
+
+        <section class="panel viz-panel">
+          <div class="panel-head">
+            <h2>Next-Token Prediction</h2>
+            <span id="entropy-badge" class="mono-tag">H: -- bits</span>
+          </div>
+          <div id="dict-gate-bar" class="dict-gate-bar">
+            Post-Space Dictionary Gate: waiting for space (<code>␣</code>) boundary...
+          </div>
+          <p class="hint" id="pred-context-label">
+            Click any bar below to append that token into your prompt and step forward:
+          </p>
+          <div id="prob-list" class="prob-list"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="./engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
