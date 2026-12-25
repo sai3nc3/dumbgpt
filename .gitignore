@@ -1,0 +1,12 @@
+# Virtual environment & Python bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS / exFAT metadata & temporary files
+.DS_Store
+._*
+*.tmp
+*.log
